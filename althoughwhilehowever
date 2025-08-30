@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文法互動練習</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .correct-answer {
+            color: #22c55e;
+        }
+        .wrong-answer {
+            color: #ef4444;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 md:p-10 rounded-2xl shadow-lg border border-gray-200 relative">
+        <div class="absolute top-4 right-6 text-gray-400 font-bold text-lg opacity-70">🐼Bill's English</div>
+        <h1 class="text-3xl sm:text-4xl font-bold text-center text-indigo-700 mb-8">「儘管」大補包文法練習</h1>
+
+        <!-- 暖身活動區塊 -->
+        <div class="mb-8 p-6 bg-gray-50 rounded-xl border border-gray-100">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">暖身活動</h2>
+            <p class="text-lg text-gray-700 mb-4">
+                是不是常常搞不清楚什麼時候要用「Although」或「in spite of」呢？這個迷因完全說出了你的心聲！
+            </p>
+            <div class="flex justify-center mb-4">
+                <img src="https://cdn.memegenerator.es/imagenes/memes/full/23/39/23391313.jpg" alt="Meme" class="rounded-lg shadow-md max-w-full h-auto">
+            </div>
+            <p class="text-lg text-gray-700 mb-4">
+                小試身手，看看您能不能全部答對！
+            </p>
+
+            <!-- 小試身手題目 -->
+            <div id="warmupQuestions" class="space-y-6">
+                <!-- 題目1 -->
+                <div>
+                    <p class="font-medium text-gray-700 mb-2">1. The party was a big success, ______ the bad weather.</p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <button onclick="checkWarmupAnswer(this, 'correct')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Despite</button>
+                        <button onclick="checkWarmupAnswer(this, 'wrong')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Although</button>
+                        <button onclick="checkWarmupAnswer(this, 'wrong')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">However</button>
+                    </div>
+                </div>
+                <!-- 題目2 -->
+                <div>
+                    <p class="font-medium text-gray-700 mb-2">2. He didn't study, ______ he passed the test.</p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <button onclick="checkWarmupAnswer(this, 'wrong')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">In spite of</button>
+                        <button onclick="checkWarmupAnswer(this, 'correct')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Though</button>
+                        <button onclick="checkWarmupAnswer(this, 'wrong')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Even so</button>
+                    </div>
+                </div>
+                 <!-- 題目3 -->
+                 <div>
+                    <p class="font-medium text-gray-700 mb-2">3. The dress was very expensive; ______, she decided to buy it.</p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <button onclick="checkWarmupAnswer(this, 'wrong')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Despite</button>
+                        <button onclick="checkWarmupAnswer(this, 'wrong')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Although</button>
+                        <button onclick="checkWarmupAnswer(this, 'correct')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Nevertheless</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- 文法重點整理區塊 -->
+        <div class="mb-8 p-6 bg-gray-50 rounded-xl border border-gray-100">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">重點整理</h2>
+            <p class="text-lg text-gray-700 mb-4">全答對很厲害，有錯沒關係，什麼句子該用什麼哪個「儘管」，關鍵在於它們後面的「好朋友」要搭誰：</p>
+            
+            <div id="grammar-points" class="space-y-6">
+                <!-- 連詞 -->
+                <div class="pb-4 border-b border-gray-200">
+                    <h3 class="font-bold text-lg text-indigo-600 mb-2">連詞 + SV (子句)</h3>
+                    <ul class="space-y-2 text-gray-700 pl-4 list-disc">
+                        <li>
+                            <span class="font-medium">Although / Though / Even though</span><br>
+                            例句：<span class="border rounded-md px-1 bg-gray-200">Although</span> it was cold, we went swimming.
+                            <br>如何使用：這裡的 <span class="border rounded-md px-1 bg-gray-200">Although</span> 是「連詞」，後面要接一個完整的子句 <span class="underline">（SV）</span>。
+                        </li>
+                        <li>
+                            <span class="font-medium">Whereas</span><br>
+                            例句：He is tall, <span class="border rounded-md px-1 bg-gray-200">whereas</span> his brother is short.
+                            <br>如何使用：這裡的 <span class="border rounded-md px-1 bg-gray-200">whereas</span> 是「連詞」，後面要接一個完整的子句 <span class="underline">（SV）</span>。
+                        </li>
+                        <li>
+                            <span class="font-medium">Whilst (正式/少用)</span><br>
+                            例句：She listened carefully <span class="border rounded-md px-1 bg-gray-200">whilst</span> he spoke.
+                            <br>如何使用：這裡的 <span class="border rounded-md px-1 bg-gray-200">whilst</span> 是「連詞」，後面要接一個完整的子句 <span class="underline">（SV）</span>。
+                        </li>
+                    </ul>
+                </div>
+                <!-- 介詞 -->
+                <div class="pb-4 border-b border-gray-200">
+                    <h3 class="font-bold text-lg text-indigo-600 mb-2">介詞 + N (名詞) / Ving</h3>
+                    <ul class="space-y-2 text-gray-700 pl-4 list-disc">
+                        <li>
+                            <span class="font-medium">Despite / In spite of</span><br>
+                            例句：<span class="border rounded-md px-1 bg-gray-200">Despite</span> the <span class="underline">rain</span>, the event continued.
+                            <br>如何使用：這裡的 <span class="border rounded-md px-1 bg-gray-200">Despite</span> 是「介詞」，後面要接一個名詞 <span class="underline">（N）</span> 或動名詞 <span class="underline">（Ving）</span>。
+                        </li>
+                        <li>
+                            <span class="font-medium">Regardless of</span><br>
+                            例句：<span class="border rounded-md px-1 bg-gray-200">Regardless of</span> the <span class="underline">cost</span>, we will buy it.
+                            <br>如何使用：這裡的 <span class="border rounded-md px-1 bg-gray-200">Regardless of</span> 是「介詞」，後面要接一個名詞 <span class="underline">（N）</span>。
+                        </li>
+                    </ul>
+                </div>
+                <!-- 副詞 -->
+                <div>
+                    <h3 class="font-bold text-lg text-indigo-600 mb-2">副詞：放句首或句中，以逗號或分號隔開</h3>
+                    <ul class="space-y-2 text-gray-700 pl-4 list-disc">
+                        <li>
+                            <span class="font-medium">However / Nevertheless</span><br>
+                            例句：It was raining; <span class="border rounded-md px-1 bg-gray-200">however</span>, we went for a walk.
+                            <br>如何使用：這裡的 <span class="border rounded-md px-1 bg-gray-200">however</span> 是「副詞」，通常放在兩句中間，並用分號或逗號隔開。
+                        </li>
+                        <li>
+                            <span class="font-medium">Even so</span><br>
+                            例句：The task was difficult, <span class="border rounded-md px-1 bg-gray-200">even so</span>, she completed it on time.
+                            <br>如何使用：這裡的 <span class="border rounded-md px-1 bg-gray-200">even so</span> 是「副詞」，通常放在兩句中間，並用逗號隔開。
+                        </li>
+                        <li>
+                            <span class="font-medium">Albeit</span><br>
+                            例句：The evening was very pleasant, <span class="border rounded-md px-1 bg-gray-200">albeit</span> a little quiet.
+                            <br>如何使用：這裡的 <span class="border rounded-md px-1 bg-gray-200">albeit</span> 是「副詞」，後面的詞性通常是形容詞或介系詞片語。
+                        </li>
+                        <li>
+                            <span class="font-medium">That said</span><br>
+                            例句：The movie had some flaws. <span class="border rounded-md px-1 bg-gray-200">That said</span>, it was a good experience.
+                            <br>如何使用：這裡的 <span class="border rounded-md px-1 bg-gray-200">That said</span> 是「副詞片語」，意思是「儘管如此」。
+                        </li>
+                        <li>
+                            <span class="font-medium">Yet</span><br>
+                            例句：He's overweight, <span class="border rounded-md px-1 bg-gray-200">yet</span> somehow, he's attractive.
+                            <br>如何使用：這裡的 <span class="border rounded-md px-1 bg-gray-200">yet</span> 是「副詞」，通常用在兩句中間，表示驚訝的轉折。
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 互動練習區塊 -->
+        <div class="p-6 bg-gray-50 rounded-xl border border-gray-100">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">互動練習</h2>
+            
+            <!-- 第一大題: 選擇題 -->
+            <div class="mb-8">
+                <h3 class="font-bold text-lg text-gray-700 mb-2">一、選擇題</h3>
+                <p class="mb-4 text-gray-600">請選擇一個最適合的詞語來完成句子。</p>
+                <div class="space-y-4">
+                    <div id="mcq1-container">
+                        <p class="text-gray-800 mb-2">1. He was exhausted; ______, he continued to work.</p>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <button onclick="checkMCQAnswer(this, 'mcq1-container', false, '這裡的空白處需要一個**副詞**來連接前後兩個獨立的句子。Despite 是介系詞，不能這樣用。')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Despite</button>
+                            <button onclick="checkMCQAnswer(this, 'mcq1-container', true, '正確！Nevertheless 是副詞，用來連接兩個獨立子句，表示「儘管如此」。')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Nevertheless</button>
+                            <button onclick="checkMCQAnswer(this, 'mcq1-container', false, '這裡需要一個**副詞**來連接前後兩個獨立的句子。Regardless of 是介系詞，不能這樣用。')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Regardless of</button>
+                        </div>
+                        <p id="mcq1-feedback" class="mt-2 text-sm text-gray-600"></p>
+                    </div>
+                    <div id="mcq2-container">
+                        <p class="text-gray-800 mb-2">2. ______ his efforts, he still failed the exam.</p>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <button onclick="checkMCQAnswer(this, 'mcq2-container', true, '正確！因為後面接名詞片語 his efforts，需要用介系詞 Despite。')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Despite</button>
+                            <button onclick="checkMCQAnswer(this, 'mcq2-container', false, '這裡的空白處後面接的是名詞片語，所以需要**介系詞**。Although 是連接詞，不能這樣用。')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Although</button>
+                            <button onclick="checkMCQAnswer(this, 'mcq2-container', false, '這裡需要**介系詞**。Nevertheless 是副詞，不能這樣用。')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Nevertheless</button>
+                        </div>
+                        <p id="mcq2-feedback" class="mt-2 text-sm text-gray-600"></p>
+                    </div>
+                    <div id="mcq3-container">
+                        <p class="text-gray-800 mb-2">3. The dress was too expensive, ______ she bought it.</p>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <button onclick="checkMCQAnswer(this, 'mcq3-container', false, '這個句子需要**連接詞**來連接兩個獨立子句。In spite of 是介系詞，不能這樣用。')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">In spite of</button>
+                            <button onclick="checkMCQAnswer(this, 'mcq3-container', true, '正確！因為後面接的是一個完整的子句 she bought it，需要用連接詞 Although 來連接兩個句子。')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Although</button>
+                            <button onclick="checkMCQAnswer(this, 'mcq3-container', false, '這個句子需要**連接詞**來連接兩個獨立子句。Nevertheless 是副詞，不能這樣用。')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Nevertheless</button>
+                        </div>
+                        <p id="mcq3-feedback" class="mt-2 text-sm text-gray-600"></p>
+                    </div>
+                    <div id="mcq4-container">
+                        <p class="text-gray-800 mb-2">4. I enjoyed the movie, ______ the long wait.</p>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <button onclick="checkMCQAnswer(this, 'mcq4-container', true, '正確！因為後面接的是名詞片語 the long wait，需要用介系詞 Despite。')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Despite</button>
+                            <button onclick="checkMCQAnswer(this, 'mcq4-container', false, '這個句子需要**介系詞**來連接後面的名詞片語。Although 是連接詞，不能這樣用。')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">Although</button>
+                            <button onclick="checkMCQAnswer(this, 'mcq4-container', false, '這個句子需要**介系詞**。However 是副詞，不能這樣用。')" class="w-full sm:w-auto px-4 py-2 rounded-md bg-white border border-gray-300 hover:bg-gray-100 transition-colors">However</button>
+                        </div>
+                        <p id="mcq4-feedback" class="mt-2 text-sm text-gray-600"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第二大題: 句型填空 -->
+            <div class="mb-8">
+                <h3 class="font-bold text-lg text-gray-700 mb-2">二、句型填空</h3>
+                <p class="mb-4 text-gray-600">請填入一個適合的「儘管」詞語來完成句子。</p>
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-gray-800 mb-2">1. ______ the heavy rain, we still had a great time.</p>
+                        <div class="flex items-center space-x-2">
+                            <input type="text" id="q1" class="w-48 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button onclick="checkFillInAnswer('q1', ['despite', 'in spite of', 'regardless of'], '這個句子後面是名詞，需要介系詞喔！', '正確！因為後面接的是名詞片語 the heavy rain，所以需要用**介系詞**。')" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-md">檢查</button>
+                        </div>
+                        <p id="q1-feedback" class="mt-2 text-sm text-gray-600"></p>
+                    </div>
+                    <div>
+                        <p class="text-gray-800 mb-2">2. The concert was a success, ______ the poor sound quality.</p>
+                        <div class="flex items-center space-x-2">
+                            <input type="text" id="q2" class="w-48 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button onclick="checkFillInAnswer('q2', ['despite', 'in spite of'], '這個句子後面接的是名詞片語，需要用**介系詞**喔！', '正確！因為後面接的是名詞片語 the poor sound quality，所以需要用**介系詞**。')" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-md">檢查</button>
+                        </div>
+                        <p id="q2-feedback" class="mt-2 text-sm text-gray-600"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第三大題: 句子連接 -->
+            <div class="mb-8">
+                <h3 class="font-bold text-lg text-gray-700 mb-2">三、句子連接</h3>
+                <p class="mb-4 text-gray-600">請將兩個句子用適當的「儘管」表達方式連接起來。</p>
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-gray-800 mb-2">1. It was raining. We went for a walk. <span class="text-xs text-indigo-500">[提示：請使用介系詞]</span></p>
+                        <textarea id="q3" class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" rows="2" placeholder="請將兩個句子合併..."></textarea>
+                        <button onclick="showReferenceAnswer('q3', ['Despite the rain, we went for a walk.', 'In spite of the rain, we went for a walk.'])" class="mt-2 bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-md">查看參考答案</button>
+                        <p id="q3-feedback" class="mt-2 text-sm text-gray-600"></p>
+                    </div>
+                    <div>
+                        <p class="text-gray-800 mb-2">2. The movie was long. We enjoyed it. <span class="text-xs text-indigo-500">[提示：請使用連接詞]</span></p>
+                        <textarea id="q6" class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" rows="2" placeholder="請將兩個句子合併..."></textarea>
+                        <button onclick="showReferenceAnswer('q6', ['Although the movie was long, we enjoyed it.', 'Though the movie was long, we enjoyed it.'])" class="mt-2 bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-md">查看參考答案</button>
+                        <p id="q6-feedback" class="mt-2 text-sm text-gray-600"></p>
+                    </div>
+                    <div>
+                        <p class="text-gray-800 mb-2">3. He worked very hard. He didn't get a raise. <span class="text-xs text-indigo-500">[提示：請使用副詞]</span></p>
+                        <textarea id="q7" class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" rows="2" placeholder="請用不同的「儘管」詞語來合併..."></textarea>
+                        <button onclick="showReferenceAnswer('q7', ['He worked very hard, yet he didn\'t get a raise.', 'He worked very hard; however, he didn\'t get a raise.', 'He worked very hard; nevertheless, he didn\'t get a raise.'])" class="mt-2 bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-md">查看參考答案</button>
+                        <p id="q7-feedback" class="mt-2 text-sm text-gray-600"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第四題: 翻譯練習 -->
+            <div class="p-6 bg-gray-50 rounded-xl border border-gray-100">
+                <h3 class="font-bold text-lg text-gray-700 mb-2">四、翻譯練習</h3>
+                <p class="mb-4 text-gray-600">請翻譯以下句子，並點擊按鈕查看參考答案。</p>
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-gray-800 mb-2">1. 儘管他很忙，他還是來參加派對。</p>
+                        <textarea id="q4" class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" rows="2" placeholder="請在這裡輸入你的翻譯..."></textarea>
+                        <button onclick="showReferenceAnswer('q4', ['Despite being busy, he still came to the party.', 'Although he was busy, he still came to the party.'])" class="mt-2 bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-md">查看參考答案</button>
+                        <div id="q4-feedback" class="mt-2 text-sm text-gray-600"></div>
+                    </div>
+                    <div>
+                        <p class="text-gray-800 mb-2">2. 儘管天氣很糟，我們還是出去了。</p>
+                        <textarea id="q5" class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" rows="2" placeholder="請在這裡輸入你的翻譯..."></textarea>
+                        <button onclick="showReferenceAnswer('q5', ['Despite the bad weather, we still went out.', 'Although the weather was bad, we still went out.'])" class="mt-2 bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-md">查看參考答案</button>
+                        <div id="q5-feedback" class="mt-2 text-sm text-gray-600"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 留言區 -->
+            <div class="mt-8 p-6 bg-gray-50 rounded-xl border border-gray-100">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">留言區</h2>
+                <p class="mb-4 text-gray-600">請用某個「儘管」用法造句，留在下面吧！</p>
+                <textarea id="commentInput" class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" rows="4" placeholder="在這裡留言..."></textarea>
+                <button onclick="submitComment()" class="mt-2 bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded-md">送出留言</button>
+                <div id="commentsContainer" class="mt-4 space-y-4"></div>
+            </div>
+
+        </div>
+
+        <script>
+            // 留言區功能
+            function submitComment() {
+                const input = document.getElementById('commentInput');
+                const container = document.getElementById('commentsContainer');
+                if (input.value.trim() === '') return;
+
+                const newComment = document.createElement('div');
+                newComment.className = 'p-3 bg-white rounded-lg shadow-sm border border-gray-200';
+                newComment.textContent = input.value;
+                container.appendChild(newComment);
+                input.value = '';
+            }
+
+            // 句型填空和句子連接檢查
+            function checkFillInAnswer(id, correctAnswers, hint, correctExplanation = '') {
+                const input = document.getElementById(id);
+                const feedback = document.getElementById(id + '-feedback');
+                const userAnswer = input.value.trim().toLowerCase();
+
+                // Special handling for the tricky 'despite' case
+                if (userAnswer.includes('despite') && userAnswer.includes('the movie') && id === 'q6') {
+                    feedback.textContent = '你的答案很接近！但使用 `despite` 時，後面通常接名詞或動名詞。如果動名詞片語的主詞和主要子句主詞不同（例如：電影 vs. 我們），是比較不建議這樣寫的喔。';
+                    feedback.className = 'mt-2 text-sm text-red-600 font-semibold';
+                    return;
+                }
+                 if (userAnswer.includes('despite raining') && id === 'q3') {
+                    feedback.textContent = '你的答案很接近，但 `Despite` 是介系詞，後面不能直接接完整的子句。要改成名詞片語 (`despite the rain`) 喔。';
+                    feedback.className = 'mt-2 text-sm text-red-600 font-semibold';
+                    return;
+                }
+
+                const isCorrect = correctAnswers.some(answer => {
+                    const normalizedAnswer = answer.toLowerCase().replace(/[.?!,;]/g, '').trim();
+                    const normalizedUser = userAnswer.toLowerCase().replace(/[.?!,;]/g, '').trim();
+                    return normalizedUser === normalizedAnswer;
+                });
+
+                if (isCorrect) {
+                    feedback.textContent = `答對了！${correctExplanation}`;
+                    feedback.className = 'mt-2 text-sm text-green-600 font-semibold';
+                } else {
+                    feedback.textContent = '沒關係，快學會了！' + (hint ? `提示：${hint}` : '再試試看，或參考文法重點整理。');
+                    feedback.className = 'mt-2 text-sm text-red-600 font-semibold';
+                }
+            }
+
+            // 選擇題檢查
+            function checkMCQAnswer(button, containerId, isCorrect, explanation) {
+                const container = document.getElementById(containerId);
+                const buttons = container.querySelectorAll('button');
+                const feedback = container.querySelector('p[id$="-feedback"]');
+                
+                if (isCorrect) {
+                    button.classList.add('bg-green-500', 'text-white');
+                    feedback.textContent = '答對了！' + explanation;
+                    feedback.className = 'mt-2 text-sm text-green-600 font-semibold';
+                    buttons.forEach(btn => btn.disabled = true);
+                } else {
+                    button.classList.add('bg-red-500', 'text-white');
+                    feedback.textContent = '沒關係，快學會了！' + explanation;
+                    feedback.className = 'mt-2 text-sm text-red-600 font-semibold';
+                }
+            }
+            
+            // 翻譯練習參考答案顯示
+            function showReferenceAnswer(id, referenceAnswers) {
+                const feedback = document.getElementById(id + '-feedback');
+                const formattedAnswers = referenceAnswers.map(ans => `<li>${ans}</li>`).join('');
+                feedback.innerHTML = `<p class="font-bold">參考答案：</p><ul class="list-disc list-inside">${formattedAnswers}</ul>`;
+                feedback.className = 'mt-2 text-sm text-gray-600 font-semibold p-2 bg-gray-100 rounded-md';
+            }
+            
+            // 小試身手檢查
+            function checkWarmupAnswer(button, type) {
+                const parentDiv = button.closest('div');
+                const buttons = parentDiv.querySelectorAll('button');
+                
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    if (btn.classList.contains('bg-white')) {
+                        btn.classList.remove('bg-white', 'hover:bg-gray-100');
+                    }
+                    if (btn.getAttribute('onclick').includes('correct')) {
+                        btn.classList.add('bg-green-200', 'text-green-800');
+                    }
+                });
+
+                if (type === 'correct') {
+                    button.classList.add('bg-green-500', 'text-white');
+                } else {
+                    button.classList.add('bg-red-500', 'text-white');
+                }
+            }
+        </script>
+</body>
+</html>
